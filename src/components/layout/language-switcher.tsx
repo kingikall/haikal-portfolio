@@ -59,7 +59,7 @@ export function LanguageSwitcher() {
           type="button"
           lang={code}
           aria-pressed={locale === code}
-          aria-label={code === "id" ? "Bahasa Indonesia" : "English"}
+          aria-label={code === "id" ? "ID — Bahasa Indonesia" : "EN — English"}
           onClick={() => choose(code)}
         >
           {code.toUpperCase()}

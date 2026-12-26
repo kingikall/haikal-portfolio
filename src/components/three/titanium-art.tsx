@@ -1,10 +1,12 @@
 "use client";
+import { preload } from "react-dom";
 import { usePortfolioLanguage } from "@/components/layout/language-switcher";
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 export function TitaniumArt() {
+  preload("/images/rhr-titanium.webp", { as: "image", fetchPriority: "high" });
   const { t } = usePortfolioLanguage();
   const ref = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
@@ -33,12 +35,51 @@ export function TitaniumArt() {
           delete target.dataset.ready;
         });
     }
-    const id = requestAnimationFrame(setup);
-    query.addEventListener("change", setup);
+    const element = canvas;
+    let visible = false;
+    let started = false;
+    let cancelWait = () => {};
+    function scheduleTitanium() {
+      cancelWait();
+      if (query.matches) {
+        started = false;
+        setup();
+        return;
+      }
+      if (started || !visible || document.hidden ||
+          element.dataset.paused === "true" || document.readyState !== "complete") return;
+      const begin = () => {
+        if (!visible || document.hidden || query.matches ||
+            element.dataset.paused === "true" || started ||
+            document.documentElement.dataset.performance === "low") return;
+        started = true;
+        setup();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(begin, { timeout: 1200 });
+        cancelWait = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(begin, 150);
+        cancelWait = () => window.clearTimeout(id);
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      scheduleTitanium();
+    });
+    observer.observe(element);
+    window.addEventListener("load", scheduleTitanium);
+    document.addEventListener("visibilitychange", scheduleTitanium);
+    element.addEventListener("rhr-playback", scheduleTitanium);
+    query.addEventListener("change", scheduleTitanium);
     return () => {
       generation++;
-      cancelAnimationFrame(id);
-      query.removeEventListener("change", setup);
+      observer.disconnect();
+      cancelWait();
+      window.removeEventListener("load", scheduleTitanium);
+      document.removeEventListener("visibilitychange", scheduleTitanium);
+      element.removeEventListener("rhr-playback", scheduleTitanium);
+      query.removeEventListener("change", scheduleTitanium);
       dispose?.();
     };
   }, []);

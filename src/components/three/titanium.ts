@@ -179,14 +179,15 @@ export function mountTitanium(canvas: HTMLCanvasElement) {
     renderer.setPixelRatio(
       Math.min(
         devicePixelRatio || 1,
-        compact ? 1.35 : 1.8,
-        (compact ? 850 : 1280) / side,
+        compact ? 1.25 : 1.5,
+        (compact ? 720 : 1080) / side,
       ),
     );
     renderer.setSize(side, side, false);
     measure();
   }
   function measure() {
+    if (!active || document.hidden) return;
     const rect = hero.getBoundingClientRect();
     scroll = THREE.MathUtils.clamp(-rect.top / Math.max(1, rect.height), 0, 1);
   }
@@ -214,6 +215,7 @@ export function mountTitanium(canvas: HTMLCanvasElement) {
   }
   const view = new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting;
+    if (active) measure();
     restart();
   });
   const size = new ResizeObserver(resize);
