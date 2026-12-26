@@ -54,9 +54,8 @@ export function FloatingDock() {
   useEffect(() => {
     const el = nav.current;
     if (!el) return;
-    const sections = links
-      .slice(1)
-      .map(({ id }) => document.getElementById(id));
+    const ids = links.slice(1).map(({ id }) => id);
+    const main = el.closest("#home")?.querySelector("main");
     let frame = 0;
     let timer = 0;
     let previous = window.scrollY;
@@ -70,14 +69,23 @@ export function FloatingDock() {
       const y = window.scrollY;
       const end = y + innerHeight >= document.documentElement.scrollHeight - 3;
       let current = "home";
-      for (const section of sections) {
-        if (
-          section &&
-          section.getBoundingClientRect().top <= innerHeight * 0.35
-        )
-          current = section.id;
+      // Suspense can replace all section nodes after this effect mounts.
+      // Measure only the current, visible nodes, including on back navigation.
+      if (y > 2) {
+        for (const id of ids) {
+          const section = document.getElementById(id);
+          if (!section) continue;
+          const rect = section.getBoundingClientRect();
+          if (rect.height > 0 && rect.top <= innerHeight * 0.35) current = id;
+        }
       }
-      setActive(end && y > 0 ? links[links.length - 1].id : current);
+      setActive(
+        end &&
+          y > 2 &&
+          document.getElementById("contact")?.getClientRects().length
+          ? "contact"
+          : current,
+      );
       if (
         y <= previous ||
         y < 110 ||
@@ -100,12 +108,20 @@ export function FloatingDock() {
     };
     const observer = new ResizeObserver(queue);
     observer.observe(document.body);
+    const changes = new MutationObserver(queue);
+    if (main) {
+      observer.observe(main);
+      changes.observe(main, { childList: true, subtree: true });
+    }
+    window.addEventListener("pageshow", queue);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     el.addEventListener("focusin", show);
     measure();
     return () => {
       observer.disconnect();
+      changes.disconnect();
+      window.removeEventListener("pageshow", queue);
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       window.removeEventListener("scroll", queue);
