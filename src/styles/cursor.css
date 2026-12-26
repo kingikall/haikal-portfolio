@@ -1,0 +1,44 @@
+/* =========================================
+   CUSTOM CURSOR
+   ========================================= */
+
+@media
+  (min-width: 1024px)
+  and (hover: hover)
+  and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active body * {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-active input,
+  html.custom-cursor-active textarea,
+  html.custom-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  html.custom-cursor-active select,
+  html.custom-cursor-active [data-cursor="native"],
+  html.custom-cursor-active [data-cursor="native"] * {
+    cursor: auto !important;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (forced-colors: active) {
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active body * {
+    cursor: auto !important;
+  }
+
+  [aria-hidden="true"].z-900 {
+    display: none !important;
+  }
+}

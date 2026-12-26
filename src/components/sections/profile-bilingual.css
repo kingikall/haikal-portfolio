@@ -1,0 +1,159 @@
+.rhr-profile {
+  overflow: clip;
+}
+.rhr-profile :is(h2, h3, p, figure) {
+  margin: 0;
+}
+.rhr-profile h2 {
+  font-size: clamp(2rem, 7.9vw, 8rem);
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  font-weight: 600;
+  margin: clamp(24px, 3vw, 48px) 0 clamp(36px, 6vw, 96px);
+}
+.rhr-profile #skills-heading {
+  font-size: var(--rhr-title, 6vw);
+}
+.bio-label,
+.rhr-profile figcaption,
+.bio-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bio-label span:last-child {
+  margin-left: auto;
+}
+.bio-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.bio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 9%;
+  align-items: start;
+}
+.bio-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--surface);
+}
+.bio-photo img {
+  object-fit: cover;
+  object-position: bottom;
+  transform: scale(1.09);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bio-photo img {
+    filter: grayscale(1);
+  }
+  .bio-photo:hover img {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bio-photo img {
+    transition: filter 0.65s ease;
+  }
+}
+.rhr-profile figcaption {
+  margin-top: 20px;
+}
+.rhr-profile figcaption span {
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+}
+.bio-grid h3 {
+  font-size: clamp(36px, 4.2vw, 68px);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+  margin: 26px 0 32px;
+}
+.rhr-profile p {
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.7;
+  max-width: 55ch;
+}
+.bio-grid p {
+  margin-bottom: 20px;
+}
+.bio-facts,
+.bio-list {
+  border-top: 1px solid var(--border);
+}
+.bio-facts {
+  margin-top: 40px;
+}
+.bio-facts > div {
+  display: grid;
+  grid-template-columns: 138px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+  line-height: 1.5;
+}
+.bio-social {
+  width: fit-content;
+  color: inherit;
+  border-bottom: 1px solid currentColor;
+  padding: 10px 0;
+  margin-top: 24px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.bio-social:hover {
+  color: var(--accent);
+}
+.bio-list article {
+  display: grid;
+  grid-template-columns: 6% 40% minmax(0, 1fr);
+  gap: 2%;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding: clamp(24px, 3.5vw, 60px) 0;
+}
+.bio-list h3 {
+  font-size: clamp(26px, 3.3vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+.bio-list p + p {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .bio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .rhr-profile figure {
+    max-width: 520px;
+  }
+  .bio-list article {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 14px 8px;
+  }
+  .bio-list article > div {
+    grid-column: 2;
+  }
+}
+@media (max-width: 540px) {
+  .bio-label span:last-child {
+    display: none;
+  }
+  .bio-facts > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .rhr-profile h2 {
+    font-size: 10vw;
+  }
+}

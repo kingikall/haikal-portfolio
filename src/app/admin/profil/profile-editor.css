@@ -1,0 +1,117 @@
+#rhr-private .pc h1 {
+  margin: 32px 0;
+}
+.pc fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.pc h2 {
+  font:
+    500 clamp(26px, 4vw, 42px)/1.1 var(--font-space-grotesk, Arial),
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 48px 0 15px;
+}
+.pc-grid,
+.pc-photo {
+  display: grid;
+  gap: 0 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pc-photo {
+  grid-template-columns: 164px minmax(0, 1fr);
+  align-items: center;
+  padding: 24px 0;
+  border-block: 1px solid #363636;
+}
+.pc-photo > div:first-child {
+  aspect-ratio: 4/5;
+  background: #191919 center/cover;
+  border-radius: 6px;
+}
+.pc-photo p {
+  color: #aaa;
+  font-size: 13px;
+}
+.pc :is(input, textarea) {
+  margin-top: 8px;
+}
+.pc textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  color: #eee;
+  background: #151515;
+  border: 1px solid #494949;
+  border-radius: 8px;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  resize: vertical;
+}
+.pc textarea:focus-visible {
+  outline: 2px solid #ff6937;
+}
+.pc input[type="file"]::file-selector-button {
+  border: 0;
+  background: #333;
+  color: #fff;
+  border-radius: 12px;
+  padding: 4px 12px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.pc-line {
+  border-top: 1px solid #333;
+  padding: 16px 0;
+}
+.pc-controls,
+.pc-bottom {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.pc-controls b {
+  color: #ff6937;
+  margin-right: auto;
+}
+.pc-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  justify-content: space-between;
+  padding: 16px 0;
+  background: #0b0b0b;
+  border-top: 1px solid #444;
+}
+#rhr-private .pc .d-actions,
+.pc-bottom [role="status"] {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+#rhr-private .pc button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .pc-grid,
+  .pc-photo {
+    grid-template-columns: 100%;
+  }
+  .pc-photo > div:first-child {
+    width: 124px;
+  }
+  .pc-bottom {
+    gap: 4px;
+  }
+  .pc-bottom [role="status"]:empty {
+    display: none;
+  }
+  #rhr-private .pc .d-actions button {
+    padding: 12px 15px;
+  }
+}

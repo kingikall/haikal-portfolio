@@ -1,26 +1,372 @@
 @import "tailwindcss";
 
+/* =========================================
+   HAikal — Personal Portfolio
+   Global Design System
+   ========================================= */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   01. LIGHT THEME
+   ========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f5f4f0;
+  --surface: #ffffff;
+  --surface-elevated: #eae9e5;
+
+  --foreground: #111111;
+  --foreground-secondary: #626262;
+  --foreground-muted: #747474;
+
+  --accent: #c93d10;
+  --accent-hover: #aa300a;
+  --accent-soft: rgba(201, 61, 16, 0.1);
+
+  --silver: #74777f;
+
+  --border: #dedede;
+  --border-strong: #b8b8b8;
+
+  --selection-bg: #ff5722;
+  --selection-text: #090909;
+
+  --dock-bg: rgba(245, 244, 240, 0.82);
+  --dock-border: rgba(0, 0, 0, 0.1);
+
+  --scrollbar-thumb: #adadad;
+  --scrollbar-hover: #777777;
 }
+
+/* =========================================
+   02. DARK THEME
+   ========================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #090909;
+  --surface: #141414;
+  --surface-elevated: #1c1c1c;
+
+  --foreground: #f5f5f5;
+  --foreground-secondary: #929292;
+  --foreground-muted: #858585;
+
+  --accent: #ff5722;
+  --accent-hover: #ff754a;
+  --accent-soft: rgba(255, 87, 34, 0.12);
+
+  --silver: #b8bbc2;
+
+  --border: #262626;
+  --border-strong: #414141;
+
+  --selection-bg: #ff5722;
+  --selection-text: #090909;
+
+  --dock-bg: rgba(20, 20, 20, 0.82);
+  --dock-border: rgba(255, 255, 255, 0.1);
+
+  --scrollbar-thumb: #383838;
+  --scrollbar-hover: #686868;
+}
+
+/* =========================================
+   03. TAILWIND DESIGN TOKENS
+   ========================================= */
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-elevated);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-secondary: var(--foreground-secondary);
+  --color-muted: var(--foreground-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-silver: var(--silver);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================
+   04. GLOBAL VARIABLES
+   ========================================= */
+
+:root {
+  --container-max: 1600px;
+  --container-padding: clamp(1.25rem, 5vw, 6rem);
+
+  --section-spacing: clamp(5rem, 10vw, 12rem);
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 24px;
+  --radius-full: 9999px;
+
+  --duration-fast: 180ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-navigation: 100;
+  --z-modal: 500;
+  --z-cursor: 900;
+  --z-preloader: 1000;
+}
+
+/* =========================================
+   05. BASE STYLES
+   ========================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+
+    font-family: var(--font-manrope, Arial), sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-space-grotesk, Arial), sans-serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  canvas {
+    display: block;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================================
+   06. FLUID TYPOGRAPHY
+   ========================================= */
+
+@layer components {
+  .text-hero {
+    font-family: var(--font-space-grotesk, Arial), sans-serif;
+    font-size: clamp(3.5rem, 10vw, 11rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.075em;
+  }
+
+  .text-display {
+    font-family: var(--font-space-grotesk, Arial), sans-serif;
+    font-size: clamp(3rem, 7vw, 8rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.065em;
+  }
+
+  .text-section {
+    font-family: var(--font-space-grotesk, Arial), sans-serif;
+    font-size: clamp(2.25rem, 5vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  .text-subheading {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .text-body-lg {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.7;
+    letter-spacing: -0.015em;
+  }
+
+  .text-body {
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.75;
+  }
+
+  .text-label {
+    font-family: var(--font-ibm-plex-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+/* =========================================
+   07. GLOBAL LAYOUT
+   ========================================= */
+
+@layer components {
+  .container-main {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  .section-padding {
+    padding-block: var(--section-spacing);
+  }
+
+  .section-screen {
+    min-height: 100svh;
+    position: relative;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border);
+  }
+}
+
+/* =========================================
+   08. CUSTOM SCROLLBAR
+   ========================================= */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* =========================================
+   09. ANIMATION UTILITIES
+   ========================================= */
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color,
+      border-color, opacity, transform;
+
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  .transition-fast {
+    transition-property: color, background-color,
+      border-color, opacity, transform;
+
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  .transition-cinematic {
+    transition-property: transform, opacity;
+
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-cinematic);
+  }
+
+  .clip-reveal {
+    overflow: hidden;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

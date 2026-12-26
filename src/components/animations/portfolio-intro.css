@@ -1,0 +1,105 @@
+dialog.rhr-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #090909;
+  color: #ececef;
+}
+.rhr-intro::backdrop {
+  background: transparent;
+}
+.rhr-frame {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 4vw, 72px);
+  font: 500 11px/1.4 var(--font-ibm-plex-mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.rhr-top,
+.rhr-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #b8bbc2;
+}
+.rhr-top button {
+  background: none;
+  color: #fff;
+  border: 1px solid #515154;
+  border-radius: 40px;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  padding: 0 18px;
+  height: 44px;
+}
+.rhr-top button:hover {
+  border-color: #ff5722;
+}
+.rhr-top button:focus:not(:focus-visible) {
+  outline: none;
+}
+.rhr-center {
+  place-self: center;
+  text-align: center;
+}
+.rhr-center svg {
+  display: block;
+  margin: auto;
+  width: clamp(130px, 19vw, 300px);
+  height: auto;
+  overflow: visible;
+}
+.rhr-mask {
+  overflow: hidden;
+  margin-top: clamp(18px, 3vw, 42px);
+}
+.rhr-name {
+  font: 500 clamp(18px, 2vw, 34px)/1.2 var(--font-space-grotesk, sans-serif);
+  text-transform: none;
+  letter-spacing: -0.045em;
+}
+.rhr-bottom {
+  align-items: baseline;
+}
+.rhr-bottom output {
+  font: 500 clamp(44px, 5vw, 92px)/1 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.065em;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.rhr-track {
+  margin-top: 14px;
+  height: 2px;
+  background: #2d2d2d;
+}
+.rhr-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff5722;
+  transform-origin: left;
+}
+@media (max-height: 440px) {
+  .rhr-center svg {
+    width: 92px;
+  }
+  .rhr-frame {
+    padding: 12px 22px;
+  }
+  .rhr-mask {
+    margin-top: 10px;
+  }
+  .rhr-bottom output {
+    font-size: 30px;
+  }
+}

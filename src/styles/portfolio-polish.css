@@ -1,0 +1,133 @@
+/* Phase 08G · Scope to the public portfolio, including the dock. */
+#home {
+  --rhr-space: clamp(4rem, 9vw, 9rem);
+  --rhr-gap: clamp(2rem, 4vw, 4rem);
+  --rhr-title: clamp(2.25rem, 6.1vw, 6rem);
+}
+
+#home main > section.section-padding {
+  position: relative;
+  padding-block: var(--rhr-space);
+}
+
+/* A short registration mark on each chapter divider. */
+#home main > section.section-padding::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 5%;
+  width: clamp(28px, 3.5vw, 64px);
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+#home :is(#work-title, #journey-heading, #biz-title, #proof-heading) {
+  font-family: var(--font-space-grotesk, inherit);
+  font-weight: 600;
+  font-size: var(--rhr-title);
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+#home :is(.work-head, .biz-head, #proof-heading) {
+  margin-bottom: var(--rhr-gap);
+}
+
+#home .contact-grid {
+  margin-top: var(--rhr-gap);
+}
+
+#home
+  :is(
+    .work-story,
+    .journey-body,
+    .biz-description,
+    .proof-feature,
+    .contact-grid
+  )
+  p {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+#home :is(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+#home .work-card:focus-visible {
+  outline-offset: -3px;
+}
+
+#home .contact-actions button {
+  color: #121212;
+}
+#home .contact-actions button:hover {
+  background: #ff754a;
+}
+
+@media (max-width: 900px) {
+  #home {
+    --rhr-title: clamp(2rem, 10vw, 4.5rem);
+  }
+  #home .journey-grid {
+    row-gap: var(--rhr-gap);
+  }
+  #home :is(.work-head, .biz-head) {
+    row-gap: 1.25rem;
+  }
+  #home .rhr-contact :is(input, textarea, select) {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@media (max-width: 520px) {
+  #home .rhr-dock {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  #home .rhr-dock :is(a, button) {
+    height: 44px;
+  }
+  #home .work-nav {
+    gap: 8px;
+  }
+  #home .work-nav button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 30%) {
+    #home main > section.section-padding::before {
+      animation: rhr-mark linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 20%;
+    }
+    #home :is(.work-head, .biz-head, #proof-heading, #contact-title) {
+      animation: rhr-heading linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 26%;
+    }
+  }
+}
+@keyframes rhr-mark {
+  from {
+    transform: scaleX(0.18);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes rhr-heading {
+  from {
+    translate: 0 12px;
+  }
+  to {
+    translate: 0 0;
+  }
+}

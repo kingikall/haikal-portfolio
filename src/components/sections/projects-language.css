@@ -1,0 +1,36 @@
+#projects .work-bar {
+  gap: 12px;
+  z-index: 1;
+}
+#projects .work-bar > .text-label {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin-right: auto;
+}
+#projects .work-bar > button,
+#projects .work-bar .rhr-language {
+  flex-shrink: 0;
+}
+#projects .work-bar .rhr-language button {
+  border: none;
+  width: 40px;
+  height: 44px;
+  border-radius: 0;
+}
+#projects .work-story {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 440px) {
+  #projects .work-bar {
+    gap: 6px;
+  }
+  #projects .work-bar .rhr-language button {
+    width: 34px;
+    min-width: 34px;
+  }
+  #projects .work-bar > .text-label {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}

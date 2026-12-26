@@ -1,0 +1,16 @@
+.env*
+**/.env*
+*.pem
+**/*.pem
+*.key
+**/*.key
+*.p12
+*.pfx
+*.zip
+*.bak
+*.log
+*.tsbuildinfo
+.npmrc
+supabase/
+backups/
+backup/

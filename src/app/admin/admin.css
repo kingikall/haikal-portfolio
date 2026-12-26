@@ -1,0 +1,105 @@
+.ha-admin {
+  background: #0b0b0b;
+  color: #f5f4f0;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: clamp(20px, 5vw, 68px);
+  font-family: var(--font-manrope, Arial), sans-serif;
+}
+.ha-admin header,
+.ha-panel li,
+.ha-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ha-admin header b {
+  font-size: 26px;
+  letter-spacing: -0.06em;
+}
+.ha-admin header span,
+.ha-panel h1 span,
+.ha-panel small {
+  color: #ff602d;
+}
+.ha-admin a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.ha-panel {
+  width: min(100%, 430px);
+  margin: auto;
+}
+.ha-panel small,
+.ha-admin footer {
+  font: 12px/1.55 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ha-admin footer {
+  color: #aaa;
+}
+.ha-panel h1 {
+  font: 600 clamp(48px, 9vw, 86px)/1.1 var(--font-space-grotesk, Arial);
+  letter-spacing: -0.075em;
+  margin: 16px 0 34px;
+}
+.ha-panel label {
+  display: block;
+  color: #ccc;
+  font-size: 14px;
+  margin: 22px 0 6px;
+}
+.ha-panel input,
+.ha-panel button {
+  font: inherit;
+  box-sizing: border-box;
+  padding: 14px;
+  width: 100%;
+  border-radius: 8px;
+}
+.ha-panel input {
+  border: 1px solid #464646;
+  background: #161616;
+  color: white;
+  color-scheme: dark;
+}
+.ha-panel button {
+  margin-top: 24px;
+  background: #f5f4f0;
+  color: #111;
+  border: 0;
+  font-weight: 600;
+}
+.ha-panel button:hover {
+  background: #ff602d;
+}
+.ha-panel button:disabled {
+  opacity: 0.65;
+}
+.ha-admin :is(a, input, button):focus-visible {
+  outline: 2px solid #ff602d;
+  outline-offset: 4px;
+}
+.ha-panel [role="alert"]:not(:empty) {
+  margin: 16px 0 0;
+  color: #ff9571;
+}
+.ha-panel ul {
+  padding: 0;
+  margin: 0;
+}
+.ha-panel li {
+  border-top: 1px solid #383838;
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+}
+.ha-panel li span {
+  color: #bbb;
+  font-size: 14px;
+}

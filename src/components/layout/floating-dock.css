@@ -1,0 +1,158 @@
+.rhr-dock {
+  position: fixed;
+  z-index: var(--z-navigation, 100);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--dock-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow:
+    0 8px 30px #0002,
+    inset 0 1px 0 #ffffff0b;
+  transition: transform 0.28s var(--ease-smooth, ease);
+}
+@supports (backdrop-filter: blur(15px)) {
+  .rhr-dock {
+    background: var(--dock-bg);
+    backdrop-filter: blur(15px);
+  }
+}
+.rhr-dock[data-away]:not(:focus-within) {
+  transform: translate(
+    -50%,
+    calc(100% + 40px + env(safe-area-inset-bottom, 0px))
+  );
+}
+.rhr-dock :is(a, button) {
+  position: relative;
+  width: clamp(44px, 12vw, 50px);
+  height: clamp(44px, 12vw, 50px);
+  display: grid;
+  place-items: center;
+  color: var(--foreground-secondary);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.rhr-dock [aria-current] {
+  color: var(--foreground);
+  background: var(--surface-elevated);
+}
+.rhr-dock [aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.rhr-dock i {
+  height: 22px;
+  width: 1px;
+  background: var(--border-strong);
+  margin-inline: 5px;
+}
+.rhr-dock svg {
+  transition:
+    transform 0.26s var(--ease-smooth, ease),
+    color 0.18s;
+}
+.rhr-dock span {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  width: max-content;
+  font: 500 12px/1.4 var(--font-manrope, sans-serif);
+  color: var(--background);
+  background: var(--foreground);
+  border-radius: 8px;
+  padding: 6px 11px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.17s,
+    transform 0.17s;
+}
+.rhr-dock button span {
+  right: 0;
+}
+.rhr-dock :focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rhr-dock :is(a, button):hover span {
+    opacity: 1;
+    transform: none;
+  }
+  .rhr-dock :is(a, button):hover svg {
+    transform: translateY(-5px) scale(1.36);
+    color: var(--foreground);
+  }
+  .rhr-dock a:has(+ a:hover) svg,
+  .rhr-dock a:hover + a svg {
+    transform: translateY(-2px) scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhr-dock[data-away]:not(:focus-within) {
+    transform: translateX(-50%);
+  }
+  .rhr-dock :is(a, button):hover svg {
+    transform: none !important;
+  }
+  .rhr-dock,
+  .rhr-dock * {
+    transition: none !important;
+  }
+}
+html:has(.rhr-dock) {
+  scroll-padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 520px) {
+  .rhr-dock {
+    gap: 0;
+    padding: 4px;
+    max-width: calc(100% - 6px);
+  }
+  .rhr-dock i {
+    display: none;
+  }
+  .rhr-dock :is(a, button) {
+    width: min(44px, calc((100vw - 18px) / 9));
+  }
+  .rhr-dock a:first-child span {
+    left: 0;
+  }
+  .rhr-dock a:nth-last-of-type(-n + 2) span {
+    right: 0;
+  }
+  .rhr-dock svg {
+    width: 19px;
+  }
+}
+@media (max-width: 380px) {
+  /* Pemilih tema utama tetap ada di header. */
+  .rhr-dock button {
+    display: none;
+  }
+  .rhr-dock a[aria-label] {
+    width: calc((100vw - 18px) / 8);
+  }
+}
+@media (pointer: coarse) {
+  body:has(.rhr-contact :is(input, textarea):focus) .rhr-dock {
+    visibility: hidden;
+  }
+}

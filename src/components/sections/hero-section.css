@@ -1,0 +1,134 @@
+.rhr-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  min-height: calc(100svh - 114px);
+  padding-block: 18px 105px;
+}
+.rhr-place,
+.rhr-actions,
+.rhr-down {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rhr-place span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.rhr-copy h1 {
+  margin: clamp(22px, 3vw, 48px) 0 0 -0.045em;
+  font-size: min(9.35vw, 15.6svh, 148px);
+  letter-spacing: -0.064em;
+  line-height: 0.96;
+}
+.rhr-copy p {
+  margin: clamp(18px, 2.1vw, 34px) 0 0;
+}
+.rhr-actions {
+  margin-top: clamp(24px, 2.7vw, 44px);
+  flex-wrap: wrap;
+}
+.rhr-actions a {
+  padding-inline: clamp(18px, 2vw, 32px);
+  height: clamp(48px, 4.3vw, 64px);
+  font-size: clamp(14px, 1.12vw, 16px);
+  gap: 12px;
+}
+.rhr-down {
+  position: absolute;
+  bottom: 36px;
+  left: var(--container-padding);
+}
+.rhr-down a,
+.rhr-art button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.rhr-art {
+  width: min(100%, 72svh);
+  aspect-ratio: 1;
+  position: relative;
+  justify-self: center;
+}
+.rhr-art canvas,
+.rhr-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rhr-poster {
+  background: center/contain no-repeat url("/images/rhr-titanium.webp");
+}
+.rhr-art canvas:not([data-ready]) {
+  opacity: 0;
+}
+.rhr-art canvas[data-ready] + .rhr-poster {
+  display: none;
+}
+.rhr-art button {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  color: var(--foreground);
+}
+.rhr-art button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.rhr-art canvas[data-ready] ~ button {
+  display: grid;
+}
+@media (max-width: 1000px) {
+  .rhr-actions {
+    gap: 8px;
+  }
+  .rhr-actions a {
+    padding-inline: 14px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .rhr-down span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .rhr-hero {
+    grid-template-columns: 100%;
+    gap: 30px;
+    min-height: auto;
+    padding-block: 28px 106px;
+  }
+  .rhr-copy h1 {
+    font-size: 18vw;
+  }
+  .rhr-art {
+    width: min(100%, 440px);
+  }
+  .rhr-down {
+    display: none;
+  }
+  .rhr-place {
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  .rhr-actions a {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .rhr-actions svg {
+    width: 14px;
+  }
+}

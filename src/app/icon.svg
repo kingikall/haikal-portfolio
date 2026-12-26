@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="38" fill="#090909"/><g transform="translate(17 60)" fill="#eee"><path id="wing" d="M100 80V0H144L162 18V40L146 54L166 80H144L124 52V40H140L145 35V23L139 17H117V80Z"/><use href="#wing" transform="translate(166 0) scale(-1 1)"/><path fill="#ff5722" d="M66 32H100V48H66Z"/></g></svg>
